@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حقيبة كانفاس GemEn - متجرنا</title>
+    <style>
+        /* أنماط عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* أنماط رأس الصفحة */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4a6fa5;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 20px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #4a6fa5;
+        }
+        
+        .cart-icon {
+            font-size: 22px;
+            cursor: pointer;
+        }
+        
+        /* أنماط قسم المنتج */
+        .product-section {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        .product-images {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .thumbnail-container {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .thumbnail {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .thumbnail:hover {
+            border-color: #4a6fa5;
+        }
+        
+        .product-details {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            border-right: 1px solid #eee;
+        }
+        
+        .product-title {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #222;
+        }
+        
+        .product-subtitle {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin: 25px 0;
+        }
+        
+        .features-list li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-right: 25px;
+        }
+        
+        .features-list li:before {
+            content: "✓";
+            color: #4CAF50;
+            position: absolute;
+            right: 0;
+            font-weight: bold;
+        }
+        
+        .price-container {
+            margin: 30px 0;
+        }
+        
+        .current-price {
+            font-size: 32px;
+            font-weight: bold;
+            color: #4a6fa5;
+        }
+        
+        .old-price {
+            font-size: 20px;
+            text-decoration: line-through;
+            color: #999;
+            margin-right: 10px;
+        }
+        
+        .discount-badge {
+            background-color: #FF5722;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .quantity-selector {
+            margin: 25px 0;
+        }
+        
+        .quantity-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .quantity-options {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .quantity-option {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quantity-option:hover {
+            border-color: #4a6fa5;
+        }
+        
+        .quantity-option.selected {
+            background-color: #4a6fa5;
+            color: white;
+            border-color: #4a6fa5;
+        }
+        
+        .buy-button {
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .buy-button:hover {
+            background-color: #3a5a80;
+        }
+        
+        .payment-methods {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-icon {
+            width: 40px;
+        }
+        
+        .installment-options {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* قسم التقييمات */
+        .reviews-section {
+            margin-top: 40px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #222;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .review {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .review:last-child {
+            border-bottom: none;
+        }
+        
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: #eee;
+            border-radius: 50%;
+            margin-left: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #666;
+        }
+        
+        .review-content {
+            flex: 1;
+        }
+        
+        .review-author {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .review-stars {
+            color: #FFC107;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+        
+        .review-text {
+            color: #555;
+        }
+        
+        /* قسم الوصف */
+        .description-section {
+            margin-top: 40px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+        }
+        
+        .description-content {
+            line-height: 1.8;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background-color: #222;
+            color: #fff;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #eee;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #fff;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #999;
+        }
+        
+        /* تأثيرات للتفاعل */
+        @media (max-width: 768px) {
+            .product-section {
+                flex-direction: column;
+            }
+            
+            .product-details {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">متجرنا</div>
+            <ul class="nav-links">
+                <li><a href="#">الرئيسية</a></li>
+                <li><a href="#">المنتجات</a></li>
+                <li><a href="#">عروض خاصة</a></li>
+                <li><a href="#">اتصل بنا</a></li>
+            </ul>
+            <div class="cart-icon">🛒</div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="product-section">
+            <div class="product-images">
+                <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="حقيبة كانفاس GemEn" class="main-image">
+                <div class="thumbnail-container">
+                    <img src="https://images.unsplash.com/photo-1566150902887-96727e626660?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="حقيبة كانفاس - زاوية أخرى" class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="حقيبة كانفاس - منظر أمامي" class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="حقيبة كانفاس - منظر جانبي" class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1591348122449-02525d70379b?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="حقيبة كانفاس - تفاصيل" class="thumbnail">
+                </div>
+            </div>
+            
+            <div class="product-details">
+                <h1 class="product-title">حقيبة كانفاس GemEn</h1>
+                <p class="product-subtitle">أنيقة - عملية - صديقة للبيئة</p>
+                
+                <ul class="features-list">
+                    <li>مصنوعة من مواد صديقة للبيئة</li>
+                    <li>مريحة للحمل</li>
+                    <li>أنيقة وعصرية</li>
+                    <li>متينة وتتحمل الاستخدام اليومي</li>
+                    <li>مساحة كبيرة لتخزين أغراضك</li>
+                </ul>
+                
+                <div class="price-container">
+                    <span class="old-price">$97</span>
+                    <span class="discount-badge">وفر $49</span>
+                    <div class="current-price">$48</div>
+                </div>
+                
+                <div class="quantity-selector">
+                    <span class="quantity-title">اختر الكمية:</span>
+                    <div class="quantity-options">
+                        <div class="quantity-option selected" data-quantity="1">1 حقيبة</div>
+                        <div class="quantity-option" data-quantity="2">2 حقيبة<br><small>وفر 5%</small></div>
+                        <div class="quantity-option" data-quantity="3">3 حقيبة<br><small>وفر 10%</small></div>
+                    </div>
+                </div>
+                
+                <button class="buy-button">اشتري الآن</button>
+                
+                <div class="payment-methods">
+                    <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="فيزا" class="payment-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/196/196566.png" alt="ماستركارد" class="payment-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/825/825454.png" alt="أبل باي" class="payment-icon">
+                    <div class="installment-options">تقسيط بدون فوائد متاح</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="description-section">
+            <h2 class="section-title">تفاصيل المنتج</h2>
+            <div class="description-content">
+                <p>حقيبة كانفاس GemEn هي الاختيار الأمثل لمن يبحث عن الجمع بين الأناقة والوظيفية. مصنوعة من مواد عالية الجودة وصديقة للبيئة، هذه الحقيبة تمنحك مساحة كبيرة لأغراضك اليومية مع الحفاظ على مظهرك الأنيق.</p>
+                <p><strong>المميزات:</strong></p>
+                <ul>
+                    <li>مصنوعة من قماش كانفاس متين مقاوم للماء</li>
+                    <li>أحزمة كتف عريضة ومبطنة لراحة أكبر</li>
+                    <li>جيب داخلي كبير مع جيوب صغيرة للمستلزمات</li>
+                    <li>إغلاق بسحاب متين لحماية أغراضك</li>
+                    <li>متوفرة بعدة ألوان تناسب جميع الأذواق</li>
+                </ul>
+                <p><strong>الأبعاد:</strong></p>
+                <ul>
+                    <li>الطول: 40 سم</li>
+                    <li>العرض: 35 سم</li>
+                    <li>الارتفاع: 15 سم</li>
+                    <li>طول الأحزمة: 60 سم (قابلة للتعديل)</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="reviews-section">
+            <h2 class="section-title">تقييمات العملاء</h2>
+            
+            <div class="review">
+                <div class="review-avatar">م</div>
+                <div class="review-content">
+                    <div class="review-author">محمد</div>
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-text">الحقيبة رائعة جداً، خامتها قوية وتتحمل الاستخدام اليومي. التصميم أنيق ويناسب جميع المناسبات. الشحن كان سريعاً والتغليف ممتاز.</div>
+                </div>
+            </div>
+            
+            <div class="review">
+                <div class="review-avatar">س</div>
+                <div class="review-content">
+                    <div class="review-author">سارة</div>
+                    <div class="review-stars">★★★★☆</div>
+                    <div class="review-text">الحقيبة جميلة وعملية، لكني أتمنى لو كانت الأحزمة أطول قليلاً. بخلاف ذلك كل شيء ممتاز.</div>
+                </div>
+            </div>
+            
+            <div class="review">
+                <div class="review-avatar">ع</div>
+                <div class="review-content">
+                    <div class="review-author">علي</div>
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-text">اشتريت 3 حقائب لكل أفراد العائلة، الجميع سعيد بالشراء. الجودة تستحق السعر تماماً.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3 class="footer-title">متجرنا</h3>
+                <p>نقدم لكم أفضل المنتجات بجودة عالية وأسعار تنافسية. نحرص على رضا العملاء ونضمن لهم تجربة تسوق ممتعة.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="footer-title">روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#">منتجات جديدة</a></li>
+                    <li><a href="#">عروض خاصة</a></li>
+                    <li><a href="#">حسابي</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="footer-title">خدمة العملاء</h3>
+                <ul class="footer-links">
+                    <li><a href="#">سياسة الإرجاع</a></li>
+                    <li><a href="#">الشحن والتوصيل</a></li>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="footer-title">تواصل معنا</h3>
+                <ul class="footer-links">
+                    <li>البريد الإلكتروني: info@example.com</li>
+                    <li>الهاتف: +966 12 345 6789</li>
+                    <li>مواعيد العمل: من الأحد إلى الخميس، 9ص-5م</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="container copyright">
+            &copy; 2023 متجرنا. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+    
+    <script>
+        // تفاعلية اختيار الكمية
+        const quantityOptions = document.querySelectorAll('.quantity-option');
+        quantityOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                quantityOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+        
+        // تفاعلية الصور المصغرة
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const mainImage = document.querySelector('.main-image');
+        
+        thumbnails.forEach(thumbnail => {
+            thumbnail.addEventListener('click', function() {
+                mainImage.src = this.src.replace('200', '800');
+            });
+        });
+        
+        // تفاعلية زر الشراء
+        const buyButton = document.querySelector('.buy-button');
+        buyButton.addEventListener('click', function() {
+            const selectedQuantity = document.querySelector('.quantity-option.selected').getAttribute('data-quantity');
+            alert(`تم إضافة ${selectedQuantity} من حقيبة كانفاس GemEn إلى سلة التسوق الخاصة بك!`);
+        });
+    </script>
+</body>
+</html>
